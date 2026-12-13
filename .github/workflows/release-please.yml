@@ -180,7 +180,7 @@ jobs:
 
       - name: Run Release Please
         id: release
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
         with:
           token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
           skip-github-pull-request: ${{ steps.base_gate.outputs.skip_github_pull_request }}
@@ -475,7 +475,7 @@ jobs:
 
       - name: Check out release PR branch
         if: ${{ steps.release_pr.outputs.has_release_pr == 'true' }}
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ steps.current_release_pr.outputs.head_sha }}
           fetch-depth: 0
@@ -483,7 +483,7 @@ jobs:
 
       - name: Set up uv
         if: ${{ steps.release_pr.outputs.has_release_pr == 'true' }}
-        uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990 # v8.3.2
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
           cache-dependency-glob: uv.lock
